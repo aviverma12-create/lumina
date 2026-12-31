@@ -1,0 +1,20 @@
+name: Publish installer
+on:
+  push:
+    branches: [installer-0.1.31]
+    paths: ['.github/workflows/release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and check the installer
+        run: |
+          cat part-* > Lumina-Studio-Setup-0.1.31.exe
+          echo "f4bf96f0f6777d0bebab8e632c0f60c568b7ab759d8631d65fd061024abeebd2  Lumina-Studio-Setup-0.1.31.exe" | sha256sum -c -
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.1.31 Lumina-Studio-Setup-0.1.31.exe --repo "$GITHUB_REPOSITORY" --target main --title "Lumina 0.1.31" --notes "A new look, effort levels, graphics card support and more reliable Studio building."
