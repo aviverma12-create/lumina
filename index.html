@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lumina, the AI for Roblox developers</title>
+  <meta name="description" content="Lumina writes Luau, understands your place and builds in Roblox Studio with you.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { color-scheme: dark; --bg: #191918; --panel: #1f1f1e; --line: #3a3a37; --text: #ecebe6; --soft: #a9a7a0; --accent: #d8b468; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header.wrap { display: flex; align-items: center; gap: 28px; padding-top: 22px; padding-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 20px; font-weight: 600; text-decoration: none; }
+    .brand img { width: 30px; height: 30px; }
+    header a:not(.brand) { color: var(--soft); font-size: 15px; text-decoration: none; }
+    header a:hover { color: var(--text); }
+    .hero { padding-top: 76px; }
+    h1 { max-width: 15ch; margin: 0 0 18px; font-size: clamp(38px, 6vw, 64px); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
+    h2 { margin: 0 0 12px; font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+    h3 { margin: 0; font-size: 17px; font-weight: 600; }
+    p { margin: 0; }
+    .lead { max-width: 56ch; color: var(--soft); }
+    .hero .lead { font-size: 19px; }
+    .download { display: inline-block; margin: 30px 0 10px; padding: 12px 24px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
+    .download:hover { opacity: .9; }
+    .small { color: var(--soft); font-size: 14px; }
+    .shot { display: block; width: 100%; height: auto; margin-top: 56px; border: 1px solid var(--line); border-radius: 14px; }
+    section { padding-top: 104px; }
+    dl { margin: 28px 0 0; }
+    dl > div, .release { display: grid; grid-template-columns: 260px 1fr; gap: 12px 40px; padding: 22px 0; border-top: 1px solid var(--line); }
+    dt { font-weight: 600; }
+    dd { margin: 0; color: var(--soft); }
+    .releases { margin-top: 28px; }
+    .release ul { margin: 8px 0 0; padding-left: 20px; color: var(--soft); }
+    footer { margin-top: 104px; border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--soft); font-size: 14px; }
+    @media (max-width: 720px) { .hero { padding-top: 40px; } .shot { margin-top: 38px; } section { padding-top: 72px; } dl > div, .release { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap"><a class="brand" href="#top"><img src="icon.png" alt="">Lumina</a><a href="#features">Features</a><a href="#versions">Versions</a></header>
+  <main class="wrap" id="top">
+    <div class="hero">
+      <h1>The AI for Roblox developers</h1>
+      <p class="lead">Describe what you want. Lumina writes the Luau, reads your place and builds it in Roblox Studio with you.</p>
+      <a class="download" href="https://github.com/aviverma12-create/lumina/releases/download/v0.1.31/Lumina-Studio-Setup-0.1.31.exe">Download for Windows</a>
+      <p class="small">Version 0.1.31, 112 MB. The first start sets Lumina up by itself with a 4.7 GB download.</p>
+      <img class="shot" src="app.png" width="1280" height="780" alt="The Lumina app with an empty chat asking: What are we building?">
+    </div>
+    <section id="features">
+      <h2>Made for building games</h2>
+      <p class="lead">Lumina works with the place you have open, so you can ask for a change and playtest it right after.</p>
+      <dl>
+        <div><dt>Builds in Studio</dt><dd>Scripts, maps, interfaces and effects, made in your open place.</dd></div>
+        <div><dt>You decide what it can touch</dt><dd>Give it full access, or let it look around without changing anything.</dd></div>
+        <div><dt>Quick or careful</dt><dd>Five effort levels. Light answers fastest. Very High and Ultra plan first and playtest what they build.</dd></div>
+        <div><dt>Learns your way of working</dt><dd>Save memories and skills, and Lumina follows them in every project.</dd></div>
+        <div><dt>Private</dt><dd>Lumina runs on your computer, and your chats stay there.</dd></div>
+      </dl>
+    </section>
+    <section id="versions">
+      <h2>Version history</h2>
+      <p class="lead">Lumina tells you when a new version is ready. You can also check in Settings.</p>
+      <div class="releases"><article class="release"><div><h3>0.1.31</h3><p class="small">December 31, 2026</p></div><div><p>A new look, effort levels, and more reliable Studio building.</p><ul><li>Redesigned the whole app: chats on the left, a clean chat in the middle, and settings grouped by topic.</li><li>Pick how hard Lumina works in the message box, from Light to Ultra. Very High and Ultra plan first and playtest what they build.</li><li>Choose Full access, or Look only when Lumina should read your place without changing it.</li><li>Answers appear as they are written, and you can stop them.</li><li>Search, pin, rename and archive chats.</li><li>Studio requests now run properly instead of sometimes showing code in the chat.</li><li>Uses your graphics card for much faster answers, and works without one too.</li><li>Checks its own builds: wrong colors or materials, script errors and builds that overlap other things.</li><li>Sets itself up on the first start, with nothing to choose.</li></ul></div></article><article class="release"><div><h3>0.1.30</h3><p class="small">December 30, 2026</p></div><div><p>Improved private model comparisons.</p><ul><li>Comparisons run the base model first.</li></ul></div></article><article class="release"><div><h3>0.1.18</h3><p class="small">December 30, 2026</p></div><div><p>Model and effort choices.</p><ul><li>Added a model picker and five effort levels.</li><li>Added a way to inspect a place without editing it.</li></ul></div></article></div>
+    </section>
+    <footer>Lumina is an independent product and is not made or endorsed by Roblox.</footer>
+  </main>
+</body>
+</html>
