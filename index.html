@@ -4,69 +4,182 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Lumina, the AI for Roblox developers</title>
-  <meta name="description" content="Lumina writes Luau, understands your place and builds in Roblox Studio with you.">
+  <meta name="description" content="Lumina writes Luau, understands your place and builds in Roblox Studio with you. It runs on your own PC.">
+  <meta name="theme-color" content="#050609">
   <link rel="icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: dark; --bg: #191918; --panel: #1f1f1e; --line: #3a3a37; --text: #ecebe6; --soft: #a9a7a0; --accent: #d8b468; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
-    a { color: inherit; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    header.wrap { display: flex; align-items: center; gap: 28px; padding-top: 22px; padding-bottom: 22px; }
-    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 20px; font-weight: 600; text-decoration: none; }
-    .brand img { width: 30px; height: 30px; }
-    header a:not(.brand) { color: var(--soft); font-size: 15px; text-decoration: none; }
-    header a:hover { color: var(--text); }
-    .hero { padding-top: 76px; }
-    h1 { max-width: 15ch; margin: 0 0 18px; font-size: clamp(38px, 6vw, 64px); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
-    h2 { margin: 0 0 12px; font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
-    h3 { margin: 0; font-size: 17px; font-weight: 600; }
+    :root { color-scheme: dark; --bg: #050609; --ink: #f5f7ff; --soft: #aeb5c6; --line: rgba(255,255,255,.12); --violet: #aab2ff; --mint: #a9f5cf; --head: "Space Grotesk", "Segoe UI", system-ui, sans-serif; }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 16px/1.6 "DM Sans", "Segoe UI", system-ui, sans-serif; }
+    body::before { content: ""; position: absolute; inset: 0 0 auto; height: 1500px; z-index: -1; background: radial-gradient(900px 600px at 50% -4%, rgba(116,123,255,.42), transparent 66%), radial-gradient(760px 520px at 4% 44%, rgba(72,104,255,.2), transparent 68%), radial-gradient(760px 560px at 98% 58%, rgba(146,104,255,.17), transparent 68%); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; border-radius: 8px; }
+    h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 600; text-wrap: balance; }
     p { margin: 0; }
-    .lead { max-width: 56ch; color: var(--soft); }
-    .hero .lead { font-size: 19px; }
-    .download { display: inline-block; margin: 30px 0 10px; padding: 12px 24px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
-    .download:hover { opacity: .9; }
-    .small { color: var(--soft); font-size: 14px; }
-    .shot { display: block; width: 100%; height: auto; margin-top: 56px; border: 1px solid var(--line); border-radius: 14px; }
-    section { padding-top: 104px; }
-    dl { margin: 28px 0 0; }
-    dl > div, .release { display: grid; grid-template-columns: 260px 1fr; gap: 12px 40px; padding: 22px 0; border-top: 1px solid var(--line); }
-    dt { font-weight: 600; }
-    dd { margin: 0; color: var(--soft); }
-    .releases { margin-top: 28px; }
-    .release ul { margin: 8px 0 0; padding-left: 20px; color: var(--soft); }
-    footer { margin-top: 104px; border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--soft); font-size: 14px; }
-    @media (max-width: 720px) { .hero { padding-top: 40px; } .shot { margin-top: 38px; } section { padding-top: 72px; } dl > div, .release { grid-template-columns: 1fr; } }
+    .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+    .soft { color: var(--soft); }
+
+    .nav { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(8,9,18,.72); backdrop-filter: blur(16px); }
+    .nav .wrap { display: flex; align-items: center; gap: 30px; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 600 20px var(--head); }
+    .brand img { width: 32px; height: 32px; }
+    .links { display: flex; gap: 28px; color: #c0c5d4; font-size: 15px; }
+    .links a:hover { color: #fff; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 1px solid #fff; border-radius: 999px; background: #f8f8fc; color: #111321; font-weight: 600; transition: transform .2s, box-shadow .2s; box-shadow: 0 10px 40px rgba(133,143,255,.3); }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 16px 54px rgba(133,143,255,.48); }
+    .button svg { width: 18px; height: 18px; }
+    .button.quiet { border-color: rgba(255,255,255,.22); background: rgba(9,11,18,.4); color: #e6e8f1; box-shadow: none; }
+    .nav .button { min-height: 44px; padding: 0 20px; font-size: 14px; box-shadow: none; }
+
+    .hero { padding-top: 88px; text-align: center; }
+    .mark { width: 84px; height: 84px; margin: 0 auto; padding: 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 24px; background: linear-gradient(150deg, rgba(255,255,255,.18), rgba(20,21,38,.9)); box-shadow: 0 18px 70px rgba(133,143,255,.55), inset 0 1px 0 rgba(255,255,255,.3); }
+    .mark img { display: block; width: 100%; height: 100%; }
+    h1 { margin: 34px 0 20px; font-size: clamp(40px, 6.6vw, 80px); line-height: 1.03; letter-spacing: -.055em; background: linear-gradient(180deg, #fff 30%, #b9c0ff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+    .hero .lead { max-width: 620px; margin: 0 auto 32px; color: #d3d6e2; font-size: clamp(17px, 2vw, 20px); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .tiny { margin-top: 18px; color: #aeb4c7; font-size: 14px; }
+
+    .window { margin-top: 76px; overflow: hidden; border: 1px solid rgba(255,255,255,.17); border-radius: 20px; background: #111218; box-shadow: 0 0 0 7px rgba(255,255,255,.03), 0 50px 140px rgba(60,66,190,.42); text-align: left; }
+    .bar { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px; border-bottom: 1px solid rgba(255,255,255,.08); background: #181920; color: #a3a8b8; font-size: 13px; }
+    .bar img { width: 18px; height: 18px; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .chat { display: flex; flex-direction: column; gap: 18px; padding: 26px; border-right: 1px solid rgba(255,255,255,.08); font-size: 15px; }
+    .ask { align-self: flex-end; max-width: 92%; padding: 12px 16px; border-radius: 16px 16px 5px 16px; background: #2a2d42; }
+    .code { overflow-x: auto; padding: 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: #0b0c12; color: #cbd2f5; font: 13px/1.75 "Cascadia Code", Consolas, ui-monospace, monospace; white-space: pre; }
+    .code b { color: #c0a4ff; font-weight: 400; } .code i { color: var(--mint); font-style: normal; }
+    .done { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: #d8dbe5; }
+    .done li, .ticks li { display: flex; gap: 10px; }
+    .tick { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--mint); }
+    .box { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding: 13px 16px; border: 1px solid rgba(255,255,255,.13); border-radius: 14px; background: #1a1c25; color: #9aa0b2; font-size: 14px; }
+    .box span:last-child { color: #d9dcec; white-space: nowrap; }
+    .scene { display: block; width: 100%; height: 100%; min-height: 330px; }
+    .coin { transform-box: fill-box; transform-origin: center; animation: spin 5s ease-in-out infinite; }
+    @keyframes spin { 0%, 100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-9px) scaleX(.5); } }
+
+    section { padding-top: clamp(88px, 12vw, 150px); }
+    h2 { font-size: clamp(32px, 4.8vw, 56px); line-height: 1.07; letter-spacing: -.045em; }
+    .intro { max-width: 640px; margin-top: 18px; color: var(--soft); font-size: 18px; }
+    .mid { text-align: center; } .mid .intro { margin-inline: auto; }
+    .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 52px; text-align: left; }
+    .card { grid-column: span 2; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(150deg, rgba(38,42,68,.72), rgba(13,14,21,.8)); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); transition: border-color .25s; }
+    .card:hover { border-color: rgba(170,178,255,.45); }
+    .card.wide { grid-column: span 3; }
+    .card > svg { width: 28px; height: 28px; color: var(--violet); }
+    .card h3 { margin: 20px 0 8px; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+    .card p { color: var(--soft); }
+    .levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px; margin-top: 26px; color: #c9cee0; font-size: 13px; text-align: center; }
+    .levels span::before { content: ""; display: block; height: var(--h); margin-bottom: 9px; border-radius: 8px; background: linear-gradient(180deg, #b6bcff, #5a60c9); }
+    .access { display: grid; gap: 10px; margin-top: 26px; }
+    .access div { padding: 13px 16px; border: 1px solid rgba(255,255,255,.11); border-radius: 12px; background: rgba(8,9,15,.6); color: var(--soft); font-size: 14px; }
+    .access b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
+
+    .private { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 60px; }
+    .ticks { display: grid; gap: 0; margin: 0; padding: 10px 28px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(150deg, rgba(38,42,68,.72), rgba(13,14,21,.8)); list-style: none; }
+    .ticks li { padding: 18px 0; border-top: 1px solid rgba(255,255,255,.08); }
+    .ticks li:first-child { border: 0; }
+
+    .releases { margin-top: 44px; }
+    .release { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 10px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+    .release h3 { font-size: 24px; } .release .small { color: var(--soft); font-size: 14px; }
+    .release ul { margin: 12px 0 0; padding-left: 20px; color: var(--soft); } .release li + li { margin-top: 5px; }
+
+    .cta { margin-top: clamp(88px, 12vw, 150px); padding: clamp(60px, 9vw, 110px) 24px; border: 1px solid rgba(255,255,255,.14); border-radius: 28px; background: radial-gradient(620px 340px at 50% 0, rgba(126,132,255,.5), transparent 72%), #0c0d17; text-align: center; }
+    .cta p { margin: 16px auto 30px; }
+    footer { margin-top: 80px; border-top: 1px solid var(--line); color: #959cae; font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 30px; padding-block: 28px 40px; }
+
+    @media (max-width: 860px) {
+      .links { display: none; } .hero { padding-top: 56px; } .window { margin-top: 52px; }
+      .split, .private, .release { grid-template-columns: minmax(0, 1fr); }
+      .chat { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); padding: 20px; }
+      .card, .card.wide { grid-column: 1 / -1; } .private { gap: 34px; }
+      .scene { height: auto; min-height: 0; aspect-ratio: 600 / 460; } .levels span { display: grid; grid-template-rows: auto 3em; line-height: 1.4; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .coin { animation: none; } .button { transition: none; } }
   </style>
 </head>
 <body>
-  <header class="wrap"><a class="brand" href="#top"><img src="icon.png" alt="">Lumina</a><a href="#features">Features</a><a href="#versions">Versions</a></header>
-  <main class="wrap" id="top">
-    <div class="hero">
-      <h1>The AI for Roblox developers</h1>
-      <p class="lead">Describe what you want. Lumina writes the Luau, reads your place and builds it in Roblox Studio with you.</p>
-      <a class="download" href="https://github.com/aviverma12-create/lumina/releases/download/v0.1.31/Lumina-Studio-Setup-0.1.31.exe">Download for Windows</a>
-      <p class="small">Version 0.1.31, 112 MB. The first start sets Lumina up by itself with a 4.7 GB download.</p>
-      <img class="shot" src="app.png" width="1280" height="780" alt="The Lumina app with an empty chat asking: What are we building?">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></symbol><symbol id="down" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></symbol></svg>
+
+  <header class="nav"><div class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt="">Lumina</a>
+    <nav class="links"><a href="#features">Features</a><a href="#private">Privacy</a><a href="#versions">Versions</a></nav>
+    <a class="button" href="https://github.com/aviverma12-create/lumina/releases/download/v0.1.31/Lumina-Studio-Setup-0.1.31.exe">Download</a>
+  </div></header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="mark"><img src="icon.png" alt=""></div>
+      <h1>Build anything in Roblox with Lumina</h1>
+      <p class="lead">Describe your idea. Lumina writes the Luau, understands your place and builds it right in Roblox Studio.</p>
+      <div class="actions"><a class="button" href="https://github.com/aviverma12-create/lumina/releases/download/v0.1.31/Lumina-Studio-Setup-0.1.31.exe"><svg aria-hidden="true"><use href="#down"/></svg>Download for Windows</a><a class="button quiet" href="#features">See what it does</a></div>
+      <p class="tiny">Version 0.1.31, 112 MB. Lumina sets itself up on first start with a 4.7 GB download.</p>
+
+      <div class="window" role="img" aria-label="Illustration: Lumina is asked for a gold coin and a leaderboard, and the coin appears in Roblox Studio.">
+        <div class="bar"><img src="icon.png" alt="">Lumina</div>
+        <div class="split">
+          <div class="chat">
+            <p class="ask">Add a leaderboard that shows Coins, and a gold coin that gives 1 coin and comes back after 5 seconds.</p>
+            <div class="code"><b>local</b> coins = stats:FindFirstChild(<i>"Coins"</i>)
+coins.Value += 1
+coin.Transparency = 1
+task.wait(5)
+coin.Transparency = 0</div>
+            <ul class="done"><li><svg class="tick"><use href="#tick"/></svg>Built the coin and leaderboard</li><li><svg class="tick"><use href="#tick"/></svg>Playtested it in Studio</li></ul>
+            <div class="box"><span>Ask Lumina to build</span><span>Lumin-1.1 Very High</span></div>
+          </div>
+          <svg class="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2d3380"/><stop offset="1" stop-color="#a9a3ee"/></linearGradient>
+              <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#5f62b4"/><stop offset="1" stop-color="#25274f"/></linearGradient>
+              <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0ae"/><stop offset=".5" stop-color="#f5bd3d"/><stop offset="1" stop-color="#c47e17"/></linearGradient>
+              <radialGradient id="glow"><stop stop-color="#ffdf85" stop-opacity=".75"/><stop offset="1" stop-color="#ffdf85" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h600v460H0z"/>
+            <path fill="#8782d8" d="M0 232l70-58 62 34 88-92 84 86 66-44 92 74 60-40 78 52v40H0z"/>
+            <path fill="#6d6bc4" d="M0 252l96-42 90 32 120-48 104 46 92-34 98 40v30H0z"/>
+            <path fill="url(#ground)" d="M0 262h600v198H0z"/>
+            <g stroke="#fff" stroke-opacity=".12"><path d="M0 290h600M0 332h600M0 394h600M300 262v198M210 262L60 460M390 262l150 198M120 262L-140 460M480 262l260 198"/></g>
+            <g><path fill="#3f4390" d="M70 214h72v96H70z"/><path fill="#7a7ee0" d="M70 214l22-18h72l-22 18z"/><path fill="#2f3270" d="M142 214l22-18v94l-22 20z"/></g>
+            <g><path fill="#3f4390" d="M446 236h84v68h-84z"/><path fill="#7a7ee0" d="M446 236l-20-16h84l20 16z"/><path fill="#2f3270" d="M446 236l-20-16v66l20 18z"/></g>
+            <ellipse cx="300" cy="384" rx="92" ry="17" fill="#14163a" opacity=".6"/>
+            <circle cx="300" cy="264" r="170" fill="url(#glow)"/>
+            <g class="coin"><circle cx="308" cy="266" r="80" fill="#a5670f"/><circle cx="300" cy="264" r="80" fill="url(#gold)"/><circle cx="300" cy="264" r="59" fill="none" stroke="#b87817" stroke-width="7"/><path d="M282 226v72h46" fill="none" stroke="#a9690f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g font-family="DM Sans, Segoe UI, sans-serif" font-size="17" fill="#fff"><rect x="410" y="24" width="166" height="76" rx="12" fill="#0b0c16" opacity=".78"/><text x="428" y="53" opacity=".75">Player</text><text x="558" y="53" text-anchor="end" opacity=".75">Coins</text><text x="428" y="82">You</text><text x="558" y="82" text-anchor="end" font-weight="600">2</text></g>
+          </svg>
+        </div>
+      </div>
+      <p class="tiny">Illustration of a real test: Lumina built this in 45 seconds on an RTX 5060.</p>
     </div>
-    <section id="features">
-      <h2>Made for building games</h2>
-      <p class="lead">Lumina works with the place you have open, so you can ask for a change and playtest it right after.</p>
-      <dl>
-        <div><dt>Builds in Studio</dt><dd>Scripts, maps, interfaces and effects, made in your open place.</dd></div>
-        <div><dt>You decide what it can touch</dt><dd>Give it full access, or let it look around without changing anything.</dd></div>
-        <div><dt>Quick or careful</dt><dd>Five effort levels. Light answers fastest. Very High and Ultra plan first and playtest what they build.</dd></div>
-        <div><dt>Learns your way of working</dt><dd>Save memories and skills, and Lumina follows them in every project.</dd></div>
-        <div><dt>Private</dt><dd>Lumina runs on your computer, and your chats stay there.</dd></div>
-      </dl>
+
+    <section class="wrap mid" id="features">
+      <h2>From first idea to working place</h2>
+      <p class="intro">Lumina works in the place you have open, so you can ask for a change and playtest it right after.</p>
+      <div class="cards">
+        <article class="card wide"><h3 style="margin-top:0">Quick answers or careful builds</h3><p>Pick how hard Lumina works. Very High and Ultra plan first and playtest what they build.</p><div class="levels"><span style="--h:22px">Light</span><span style="--h:42px">Medium</span><span style="--h:64px">High</span><span style="--h:88px">Very High</span><span style="--h:114px">Ultra</span></div></article>
+        <article class="card wide"><h3 style="margin-top:0">You decide what it can touch</h3><p>Switch any time, right from the message box.</p><div class="access"><div><b>Full access</b>Lumina can build and change things in your place.</div><div><b>Look only</b>Lumina can read your place, but it won't change it.</div></div></article>
+        <article class="card"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m14 3 10 5.5v11L14 25 4 19.500v-11zM4 8.500l10 5.500 10-5.500M14 14v11"/></svg><h3>Builds in Studio</h3><p>Ask for scripts, maps, interfaces and effects in plain language.</p></article>
+        <article class="card"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7M8.500 12l2.500 2.500 4.500-5"/></svg><h3>Checks its work</h3><p>It looks for script errors, wrong colors and builds that overlap.</p></article>
+        <article class="card"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h14v22l-7-5.500L7 25z"/></svg><h3>Remembers your style</h3><p>Save how you like things done, and Lumina uses it in later chats.</p></article>
+      </div>
     </section>
-    <section id="versions">
-      <h2>Version history</h2>
-      <p class="lead">Lumina tells you when a new version is ready. You can also check in Settings.</p>
+
+    <section class="wrap private" id="private">
+      <div><h2>Private by default</h2><p class="intro">The AI runs on your own PC, not on someone else's server. Your chats are saved on your computer.</p></div>
+      <ul class="ticks"><li><svg class="tick"><use href="#tick"/></svg>One installer, with nothing else to set up</li><li><svg class="tick"><use href="#tick"/></svg>Uses your graphics card for faster answers</li><li><svg class="tick"><use href="#tick"/></svg>Works without a graphics card too, just slower</li><li><svg class="tick"><use href="#tick"/></svg>Tells you when a new version is ready</li></ul>
+    </section>
+
+    <section class="wrap" id="versions">
+      <h2>What's new</h2>
       <div class="releases"><article class="release"><div><h3>0.1.31</h3><p class="small">December 31, 2026</p></div><div><p>A new look, effort levels, and more reliable Studio building.</p><ul><li>Redesigned the whole app: chats on the left, a clean chat in the middle, and settings grouped by topic.</li><li>Pick how hard Lumina works in the message box, from Light to Ultra. Very High and Ultra plan first and playtest what they build.</li><li>Choose Full access, or Look only when Lumina should read your place without changing it.</li><li>Answers appear as they are written, and you can stop them.</li><li>Search, pin, rename and archive chats.</li><li>Studio requests now run properly instead of sometimes showing code in the chat.</li><li>Uses your graphics card for much faster answers, and works without one too.</li><li>Checks its own builds: wrong colors or materials, script errors and builds that overlap other things.</li><li>Sets itself up on the first start, with nothing to choose.</li></ul></div></article><article class="release"><div><h3>0.1.30</h3><p class="small">December 30, 2026</p></div><div><p>Improved private model comparisons.</p><ul><li>Comparisons run the base model first.</li></ul></div></article><article class="release"><div><h3>0.1.18</h3><p class="small">December 30, 2026</p></div><div><p>Model and effort choices.</p><ul><li>Added a model picker and five effort levels.</li><li>Added a way to inspect a place without editing it.</li></ul></div></article></div>
     </section>
-    <footer>Lumina is an independent product and is not made or endorsed by Roblox.</footer>
+
+    <div class="wrap"><div class="cta"><h2>Make your next update with Lumina</h2><p class="soft">Open Studio, describe what you want and start building.</p><a class="button" href="https://github.com/aviverma12-create/lumina/releases/download/v0.1.31/Lumina-Studio-Setup-0.1.31.exe"><svg aria-hidden="true"><use href="#down"/></svg>Download for Windows</a></div></div>
   </main>
+  <footer><div class="wrap"><span>© 2026 Lumina</span><span>Lumina is an independent product and is not made or endorsed by Roblox.</span></div></footer>
 </body>
 </html>
