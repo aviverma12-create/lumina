@@ -1,7 +1,7 @@
 {
-  "version": "0.1.31",
-  "installerUrl": "https://github.com/aviverma12-create/lumina/releases/download/v0.1.31/Lumina-Studio-Setup-0.1.31.exe",
-  "sha256": "F4BF96F0F6777D0BEBAB8E632C0F60C568B7AB759D8631D65FD061024ABEEBD2",
-  "size": 112003401,
-  "releaseNotes": "A new look, effort levels, and more reliable Studio building."
+  "version": "0.1.32",
+  "installerUrl": "https://github.com/aviverma12-create/lumina/releases/download/v0.1.32/Lumina-Studio-Setup-0.1.32.exe",
+  "sha256": "6743B96AE866E19AE68F43169E09C0B66088DF62C14CD80CC4E1EC3667B97CF5",
+  "size": 112009009,
+  "releaseNotes": "Connected Firebase accounts and improved account setup."
 }
